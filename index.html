@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ליווי השקעות · כל התהליך במקום אחד · RichLife</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#5F8A6F; --pine-d:#4A6E58; --sage:#9FC6A9;
+    --cream:#EEF3EF; --paper:#FBFCFB; --ink:#1E2B25;
+    --line:rgba(30,43,37,.11); --muted:rgba(30,43,37,.63);
+    --wash:#E4EDE6;
+    --r:20px; --max:940px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Heebo,system-ui,sans-serif;background:var(--paper);color:var(--ink);
+       font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  section{padding:72px 0}
+  .tint{background:var(--cream)}
+  .muted{color:var(--muted)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--pine);
+           text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(32px,6.2vw,54px);font-weight:900;line-height:1.14;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,4.6vw,38px);font-weight:900;line-height:1.2;letter-spacing:-.015em;margin-bottom:16px}
+  h3{font-size:19px;font-weight:700;margin-bottom:7px}
+  .lead{font-size:clamp(17px,2.3vw,20px);max-width:62ch}
+  .accent{color:var(--pine)}
+
+  /* hero */
+  .hero{background:linear-gradient(165deg,#F4F8F5 0%,var(--wash) 100%);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto -15% -60% 40%;height:80%;
+       background:radial-gradient(closest-side,rgba(95,138,111,.16),transparent 70%);pointer-events:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;
+          padding:20px 0;border-bottom:1px solid var(--line)}
+  .mark{font-weight:900;font-size:19px;letter-spacing:-.01em}
+  .mark span{color:var(--pine)}
+  .tag{font-size:12.5px;font-weight:500;color:var(--muted)}
+  .hero-in{padding:60px 0 70px;position:relative;z-index:1}
+  .hero h1{margin-bottom:18px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 14px;
+        text-align:center;box-shadow:0 2px 10px rgba(30,43,37,.04)}
+  .stat b{display:block;font-size:27px;font-weight:900;color:var(--pine);line-height:1.2}
+  .stat small{font-size:12.5px;color:var(--muted);display:block;margin-top:3px}
+
+  /* one opener that reveals all five steps */
+  .opener{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+        box-shadow:0 2px 12px rgba(30,43,37,.05)}
+  .opener > summary{display:flex;gap:16px;align-items:center;padding:22px 24px;
+        cursor:pointer;list-style:none}
+  .opener > summary::-webkit-details-marker{display:none}
+  .opener .txt{flex:1}
+  .opener .txt b{display:block;font-size:clamp(22px,3.6vw,30px);font-weight:900;letter-spacing:-.015em}
+  .opener .txt em{display:block;font-style:normal;font-size:15.5px;color:var(--muted);margin-top:3px}
+  .opener .plus{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(95,138,111,.11);
+        color:var(--pine);display:grid;place-items:center;font-size:23px;font-weight:900;line-height:1}
+  .opener .plus::before{content:"+"}
+  .opener[open] .plus::before{content:"–"}
+  .steps{display:grid;gap:12px;padding:0 24px 24px 24px}
+  .step{display:flex;gap:16px;align-items:flex-start;background:var(--cream);
+        border-radius:14px;padding:17px 19px}
+  .step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pine);color:#fff;
+           font-weight:900;font-size:14px;display:grid;place-items:center;margin-top:2px}
+  .step p{font-size:15.5px;color:var(--muted)}
+
+  /* timeline */
+  .tl{margin-top:34px;position:relative}
+  .tl::before{content:"";position:absolute;top:8px;bottom:8px;right:19px;width:2px;
+       background:linear-gradient(180deg,var(--pine),rgba(95,138,111,.18))}
+  .mt{position:relative;padding:0 56px 30px 0}
+  .mt:last-child{padding-bottom:0}
+  .mt .dot{position:absolute;right:6px;top:2px;width:28px;height:28px;border-radius:50%;
+       background:var(--pine);border:2px solid var(--pine);color:#fff;
+       font-size:12.5px;font-weight:900;display:grid;place-items:center}
+  .mt .k{font-size:12.5px;font-weight:700;color:var(--pine);letter-spacing:.08em;margin-bottom:2px}
+  .mt p{font-size:15.5px;color:var(--muted);max-width:60ch}
+  .mt .attach{margin-top:9px;display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12.5px;font-weight:600;background:#fff;
+        border:1px solid rgba(95,138,111,.32);color:var(--pine-d);border-radius:999px;padding:4px 11px}
+
+  /* included */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;margin-top:30px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;
+        box-shadow:0 2px 10px rgba(30,43,37,.04)}
+  .card .ico{font-size:24px;margin-bottom:10px;display:block}
+  .card p{font-size:15px;color:var(--muted)}
+  .card.couples{border-color:rgba(95,138,111,.4);background:linear-gradient(180deg,#fff,#F5F9F6)}
+  .card .only{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+        background:rgba(95,138,111,.13);color:var(--pine-d);border-radius:999px;
+        padding:3px 10px;margin-bottom:9px}
+
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;margin-top:32px}
+  .price{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;
+         box-shadow:0 4px 18px rgba(30,43,37,.06)}
+  .price.feat{border-color:var(--pine);box-shadow:0 8px 26px rgba(95,138,111,.16)}
+  .price .who{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--pine);margin-bottom:12px}
+  .price .big{font-size:38px;font-weight:900;line-height:1.1}
+  .price .big small{font-size:20px;font-weight:700}
+  .price .sub{font-size:15px;color:var(--muted);margin-top:4px}
+  .price .one{margin-top:12px;font-size:15px;font-weight:600;color:var(--pine-d);
+        background:rgba(95,138,111,.09);border-radius:12px;padding:9px 13px}
+  .price ul{list-style:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .price li{font-size:15px;padding:5px 0;display:flex;gap:9px;color:var(--muted)}
+  .price li::before{content:"›";color:var(--pine);font-weight:900}
+  .bonus{margin-top:16px;background:linear-gradient(180deg,#F3F8F4,#EAF2EC);
+        border:1px dashed rgba(95,138,111,.45);border-radius:14px;padding:15px 17px}
+  .bonus .btag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+        background:var(--pine);color:#fff;border-radius:999px;padding:3px 11px;margin-bottom:8px}
+  .bonus b{display:block;font-size:16.5px;margin-bottom:4px}
+  .bonus p{font-size:14.5px;color:var(--muted);line-height:1.6}
+  .note{margin-top:24px;font-size:14.5px;color:var(--muted);
+        border-right:2px solid var(--pine);padding-right:14px;max-width:64ch}
+
+  /* testimonials (video) */
+  .tst-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+  .tst-nav{display:flex;gap:8px;flex:none}
+  .tst-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;
+        color:var(--pine);font:900 20px/1 Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(30,43,37,.06)}
+  .tst-nav button:hover{border-color:var(--pine)}
+  .tst-nav button:disabled{opacity:.35;cursor:default}
+  .tst{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;
+       padding:8px 22px 20px;margin:26px -22px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tst::-webkit-scrollbar{display:none}
+  .vid{flex:none;width:clamp(148px,40vw,186px);scroll-snap-align:start;text-decoration:none;color:inherit;
+       background:none;border:0;padding:0;font:inherit;text-align:right;cursor:pointer}
+  .vid .th{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--wash);
+       box-shadow:0 6px 20px rgba(30,43,37,.13);transition:transform .2s ease,box-shadow .2s ease}
+  .vid:hover .th,.vid:focus-visible .th{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,43,37,.18)}
+  .vid img{width:100%;height:100%;object-fit:cover;display:block}
+  .vid .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(18,28,23,.55))}
+  .vid .pl{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;z-index:1;
+       background:rgba(255,255,255,.93);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  .vid .pl::before{content:"";border-style:solid;border-width:10px 0 10px 16px;
+       border-color:transparent transparent transparent var(--pine);margin-left:4px}
+  .vid .dur{position:absolute;bottom:10px;left:10px;z-index:1;color:#fff;font-size:12.5px;font-weight:700;
+       background:rgba(0,0,0,.42);border-radius:999px;padding:1px 9px}
+  .vid .nm{display:block;margin-top:10px;font-size:15.5px;font-weight:700}
+  @media (max-width:700px){.tst-nav{display:none}}
+  .tst-hint{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .vmodal{position:fixed;inset:0;z-index:2000;background:rgba(14,21,17,.86);display:grid;place-items:center;padding:16px}
+  .vmodal[hidden]{display:none}
+  .vbox{height:min(86vh,calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;max-width:calc(100vw - 32px);
+       border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vclose{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 14px);left:14px;width:46px;height:46px;border-radius:50%;
+       border:0;background:#fff;color:var(--ink);font:900 24px/1 Heebo,sans-serif;cursor:pointer;z-index:2001}
+
+  /* testimonials (written) */
+  .wr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:46px}
+  .wr-head h3{font-size:clamp(21px,3.4vw,26px);font-weight:900;margin:0 0 6px}
+  .wcard{flex:none;width:clamp(170px,46vw,224px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;text-align:right}
+  .wcard .th{display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#fff;
+       box-shadow:0 6px 20px rgba(30,43,37,.12);transition:transform .2s ease,box-shadow .2s ease}
+  .wcard:hover .th,.wcard:focus-visible .th{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,43,37,.18)}
+  .wcard img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .wcard.tall img{object-position:center}
+  .imodal{position:fixed;inset:0;z-index:2000;background:rgba(14,21,17,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+       padding:calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px)}
+  .imodal[hidden]{display:none}
+  .imodal img{max-width:min(600px,100%);max-height:calc(100% - 70px);object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .ibar{display:flex;gap:12px;align-items:center}
+  .ibar button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:900 22px/1 Heebo,sans-serif;cursor:pointer}
+  .ibar span{color:#fff;font-weight:700;font-size:15px;min-width:64px;text-align:center}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;
+          padding:16px 20px;margin-bottom:10px}
+  details:not(.opener) > summary{font-weight:700;cursor:pointer;list-style:none;display:flex;
+          justify-content:space-between;align-items:center;gap:12px;font-size:16.5px}
+  summary::-webkit-details-marker{display:none}
+  details:not(.opener) > summary::after{content:"+";color:var(--pine);font-weight:900;font-size:21px;flex:none}
+  details:not(.opener)[open] > summary::after{content:"–"}
+  details p{margin-top:10px;font-size:15.5px;color:var(--muted)}
+
+  /* cta */
+  .cta{text-align:center;background:linear-gradient(165deg,#F4F8F5,var(--wash))}
+  .cta .lead{margin:0 auto}
+  .btn{display:inline-block;background:var(--pine);color:#fff;text-decoration:none;
+       font-weight:700;font-size:17px;padding:16px 38px;border-radius:999px;margin-top:22px;
+       box-shadow:0 10px 26px rgba(95,138,111,.28);transition:transform .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  footer{background:var(--cream);border-top:1px solid var(--line);color:var(--muted);
+         text-align:center;padding:32px 0;font-size:13.5px}
+  footer b{color:var(--ink);display:block;font-size:16px;margin-bottom:4px}
+
+  @media(max-width:640px){
+    section{padding:54px 0}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+<!-- ═══════════════════════════════════════════════════════════════════
+     ערכת נגישות לדפי נחיתה - קטע הקוד שמדביקים בכל דף
+     מדביקים פעם אחת בתוך <head> של כל דף באתר.
+     אחרי הרצת setup.py השתמשו בקובץ output/a11y-snippet-ready.html
+
+     Zero-impact by default (Eden's directive, page-standard.md):
+     - Regular visitors see ONLY a small round a11y button (bottom-left).
+     - Focus outline appears via :focus-visible - keyboard users only.
+     - Skip-link hidden until keyboard-focused.
+     - All visual adjustments (text size / contrast / links / motion /
+       readable font) apply ONLY when chosen; saved in localStorage.
+     - The menu links to the accessibility statement (legal requirement).
+     ═══════════════════════════════════════════════════════════════════ -->
+<style>
+  /* Keyboard-only focus - mouse users never see this */
+  :focus-visible { outline: 3px solid #4F46E5 !important; outline-offset: 2px !important; border-radius: 4px; }
+  /* Skip link - visible only on keyboard focus */
+  .brain-skip { position: fixed; top: -60px; right: 12px; z-index: 100000; background: #1E1B4B; color: #fff;
+    padding: 10px 18px; border-radius: 10px; font-size: 15px; text-decoration: none; transition: top .15s; }
+  .brain-skip:focus { top: 12px; }
+  /* Opt-in modes */
+  html.a11y-fs1 body { zoom: 1.12; } html.a11y-fs2 body { zoom: 1.25; }
+  html.a11y-contrast { filter: contrast(1.25); }
+  html.a11y-links a { text-decoration: underline !important; font-weight: 700 !important; }
+  html.a11y-nomotion *, html.a11y-nomotion *::before, html.a11y-nomotion *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html.a11y-font body, html.a11y-font body * { font-family: Arial, Helvetica, sans-serif !important; }
+  /* The button + menu */
+  #brain-a11y-btn { position: fixed; bottom: 18px; left: 18px; z-index: 99999; width: 44px; height: 44px;
+    border-radius: 50%; border: none; cursor: pointer; background: #1E1B4B; color: #fff;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(30,27,75,.35); padding: 0; }
+  #brain-a11y-btn:hover { background: #4F46E5; }
+  #brain-a11y-menu { position: fixed; bottom: 72px; left: 18px; z-index: 99999; background: #fff; color: #1E1B4B;
+    border-radius: 14px; box-shadow: 0 6px 30px rgba(30,27,75,.25); padding: 14px; width: 230px; display: none;
+    direction: rtl; text-align: right; font-family: Arial, sans-serif; font-size: 14px; }
+  #brain-a11y-menu.open { display: block; }
+  #brain-a11y-menu h2 { font-size: 15px; margin: 0 0 10px; }
+  #brain-a11y-menu button { display: block; width: 100%; margin: 4px 0; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid #E0E7FF; background: #F8FAFC; cursor: pointer; font-size: 13px; text-align: right; color: #1E1B4B; }
+  #brain-a11y-menu button[aria-pressed="true"] { background: #4F46E5; color: #fff; border-color: #4F46E5; }
+  #brain-a11y-menu a { display: block; margin-top: 10px; font-size: 12px; color: #4F46E5; }
+  .prices.one-card{grid-template-columns:minmax(0,520px);justify-content:center}
+  .after{margin-top:34px;background:var(--cream);border-radius:var(--r);padding:20px 22px;font-size:16px}
+</style>
+<script>
+(function () {
+  var MODES = [
+    ["fs", "הגדלת טקסט", 2],            // cycles: off → fs1 → fs2
+    ["contrast", "ניגודיות מוגברת", 1],
+    ["links", "הדגשת קישורים", 1],
+    ["nomotion", "עצירת אנימציות", 1],
+    ["font", "גופן קריא", 1]
+  ];
+  var KEY = "brain_a11y";
+
+  function state() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+  function apply(s) {
+    var h = document.documentElement;
+    h.classList.toggle("a11y-fs1", s.fs === 1); h.classList.toggle("a11y-fs2", s.fs === 2);
+    ["contrast", "links", "nomotion", "font"].forEach(function (m) { h.classList.toggle("a11y-" + m, !!s[m]); });
+  }
+
+  function build() {
+    if (document.getElementById("brain-a11y-btn")) return; // pasted twice - once is enough
+    // Skip link (target: <main> or first <h1>'s section)
+    if (!document.getElementById("brain-main")) {
+      var m = document.querySelector("main") || document.querySelector("h1");
+      if (m) m.id = m.id || "brain-main";
+    }
+    var skip = document.createElement("a");
+    skip.className = "brain-skip"; skip.href = "#" + ((document.querySelector("main,h1") || {}).id || "brain-main");
+    skip.textContent = "דילוג לתוכן"; document.body.prepend(skip);
+
+    var btn = document.createElement("button");
+    btn.id = "brain-a11y-btn"; btn.setAttribute("aria-label", "פתיחת תפריט נגישות");
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "brain-a11y-menu");
+    btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2" fill="currentColor"/><path d="M12 8c-3 0-5.5-.6-7-1l.5 2c1.5.5 3.5.8 5 .9v3.1l-2.3 6.2 1.9.8 2-5.5h-.2 2.2l2 5.5 1.9-.8L15.5 13V9.9c1.5-.1 3.5-.4 5-.9l.5-2c-1.5.4-4 1-7 1h-2z" fill="currentColor"/></svg>';
+
+    var menu = document.createElement("div");
+    menu.id = "brain-a11y-menu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "אפשרויות נגישות");
+    menu.innerHTML = "<h2>נגישות</h2>";
+    MODES.forEach(function (mode) {
+      var b = document.createElement("button");
+      b.textContent = mode[1]; b.dataset.mode = mode[0]; b.setAttribute("aria-pressed", "false");
+      b.onclick = function () {
+        var s = state();
+        if (mode[0] === "fs") { s.fs = ((s.fs || 0) + 1) % 3; b.setAttribute("aria-pressed", s.fs ? "true" : "false"); }
+        else { s[mode[0]] = !s[mode[0]]; b.setAttribute("aria-pressed", s[mode[0]] ? "true" : "false"); }
+        localStorage.setItem(KEY, JSON.stringify(s)); apply(s);
+      };
+      menu.appendChild(b);
+    });
+    var reset = document.createElement("button");
+    reset.textContent = "איפוס"; reset.onclick = function () { localStorage.removeItem(KEY); apply({});
+      menu.querySelectorAll("[aria-pressed]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); };
+    menu.appendChild(reset);
+    var link = document.createElement("a");
+    link.href = "negishut.html"; link.textContent = "הצהרת נגישות";
+    menu.appendChild(link);
+
+    // Permanent text link in the page footer (legal best practice: the statement
+    // must be reachable even if this widget fails to load elsewhere). Inherits
+    // the footer's own styling - visually just one more footer word.
+    var foot = document.querySelector("footer");
+    if (foot && !foot.querySelector('a[href*="negishut"]')) {
+      var fl = document.createElement("a");
+      fl.href = "negishut.html"; fl.textContent = "הצהרת נגישות";
+      fl.style.color = "inherit"; fl.style.marginRight = "6px";
+      foot.appendChild(document.createTextNode(" · "));
+      foot.appendChild(fl);
+    }
+
+    btn.onclick = function () {
+      var open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+    });
+    document.body.appendChild(btn); document.body.appendChild(menu);
+
+    // Restore saved prefs + reflect on buttons
+    var s = state(); apply(s);
+    menu.querySelectorAll("[data-mode]").forEach(function (b) {
+      var m = b.dataset.mode;
+      b.setAttribute("aria-pressed", (m === "fs" ? !!s.fs : !!s[m]) ? "true" : "false");
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();
+</script>
+
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="mark">Rich<span>Life</span></div>
+      <div class="tag">ליווי פיננסי אישי · טלי בנימינוב</div>
+    </div>
+    <div class="hero-in">
+      <div class="eyebrow">ליווי השקעות</div>
+      <h1>להבין השקעות,<br><span class="accent">ולהחליט לבד.</span></h1>
+      <p class="lead muted">דיברנו, ואני רוצה שיהיה לכם כתוב מול העיניים למה נכנסים: מה קורה בכל פגישה, מה לומדים בדרך, וכמה זה עולה. תהליך קצר וממוקד, רק סביב ההשקעות.</p>
+      <div class="stats">
+        <div class="stat"><b>3</b><small>פגישות אישיות</small></div>
+        <div class="stat"><b>3</b><small>חודשים לכל היותר</small></div>
+        <div class="stat"><b>2</b><small>עולמות: שוק ההון ונדל"ן</small></div>
+        <div class="stat"><b>1</b><small>אסטרטגיה כתובה</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// למי זה מתאים</div>
+    <h2>יש כסף בצד. <span class="accent">עכשיו שיעבוד.</span></h2>
+    <p class="lead muted">הליווי הזה בנוי למי שכבר יודעים לחסוך ולא צריכים תהליך ארוך של סדר בתקציב. יש חיסכון, אולי גם תיק שמישהו מנהל, ויש תחושה שסומכים על מה שאומרים לכם בלי לדעת אם זה באמת נכון. כאן לומדים את העולם הזה מבפנים, בונים אסטרטגיה להגדלת ההון, ומתחילים לפעול.</p>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="eyebrow">// לפני שמתחילים</div>
+    <details class="opener">
+      <summary>
+        <span class="txt"><b>איך יוצאים לדרך</b><em>ארבעה דברים לסמן וי לפני הפגישה הראשונה</em></span>
+        <span class="plus"></span>
+      </summary>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h3>חתימה על הסכם ההתקשרות</h3><p>נשלח אליכם בוואטסאפ, נחתם דיגיטלית מהנייד.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>תשלום</h3><p>בתשלום אחד או בפריסה, מה שנוח לכם.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>איסוף המסמכים</h3><p>דוחות של כל מה שמושקע היום: תיק בבנק, קופת גמל להשקעה, קרן השתלמות. ועוד תלוש שכר ותמונה כללית של הכנסות, הוצאות וכמה נחסך כל חודש. לא נתעמק בתקציב, אבל אני צריכה לדעת מאיפה יוצאים. תקבלו רשימה מסודרת עם הסבר איפה מוצאים כל דבר.</p></div></div>
+        <div class="step"><div class="n">4</div><div><h3>תיאום הפגישה הראשונה</h3><p>בוחרים שעה מהיומן שלי. עד הפגישה אני עוברת על המסמכים, ומגיעה כשאני כבר יודעת מה יש לכם ואיפה.</p></div></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// המסע, פגישה אחרי פגישה</div>
+    <h2>שלוש פגישות, ובכל אחת <span class="accent">משהו אחר.</span></h2>
+    <p class="lead muted">פגישה בערך פעם בחודש, כדי שיהיה זמן בין לבין ללמוד, לבדוק ולהיפגש עם מי שצריך. מתקדמים מהר? מקצרים.</p>
+
+    <div class="tl">
+      <div class="mt"><div class="dot">1</div>
+        <div class="k">פגישה 01 · נקודת פתיחה</div>
+        <h3>מה יש, ולאן הוא צריך להגיע</h3>
+        <p>עוברים על כל מה שיש לכם היום: איפה הכסף יושב, מי מנהל אותו, כמה הוא מרוויח ובאיזה סיכון. מחברים את זה ליעדים ולזמנים, למשל דירה בעוד כמה שנים, ומחליטים כמה כסף נשאר בצד וכמה יוצא לעבוד. מזה נבנית האסטרטגיה להגדלת ההון.</p>
+        <div class="attach"><span class="chip">בדיקת ההשקעות הקיימות</span><span class="chip">התאמה ליעדים ולזמנים</span><span class="chip">אסטרטגיה כתובה</span></div>
+      </div>
+      <div class="mt"><div class="dot">2</div>
+        <div class="k">פגישה 02 · שוק ההון</div>
+        <h3>להבין מה קונים ולמה</h3>
+        <p>מה ההבדל בין תיק שמישהו מנהל, קופת גמל להשקעה וחשבון מסחר עצמאי, מה טוב ומה פחות בכל אחד, וכמה כל אחד עולה. אם מחליטים על חשבון מסחר עצמאי, פותחים אותו ולומדים לקנות נייר ערך בעצמכם.</p>
+        <div class="attach"><span class="chip">שיעורי שוק ההון</span><span class="chip">השוואת אפיקים</span><span class="chip">פתיחת חשבון מסחר, אם מתאים</span></div>
+      </div>
+      <div class="mt"><div class="dot">3</div>
+        <div class="k">פגישה 03 · נדל"ן ואפיקים נוספים</div>
+        <h3>לבחור השקעה בעיניים פקוחות</h3>
+        <p>נדל"ן בארץ ובחו"ל, אילו סוגים יש, ומה מתאים למי שקונה או כבר קנה דירה למגורים. לומדים איך בודקים יזם ועסקה, מה שואלים, ואיך יודעים אם ההשקעה טובה. כשיש השקעה שמתאימה לכם, אני מחברת אתכם לאנשי המקצוע שאני עובדת איתם, ואתם מחליטים בעצמכם, עם הכלים וההכוונה שלי.</p>
+        <div class="attach"><span class="chip">שיעורי נדל"ן</span><span class="chip">איך בודקים יזם ועסקה</span><span class="chip">הפניה לאנשי מקצוע</span><span class="chip">תוכנית פעולה</span></div>
+      </div>
+    </div>
+    <p class="after">גם אחרי הפגישה השלישית אני נשארת איתכם בקשר עד שההחלטה נסגרת. לפעמים חתימה על השקעה לוקחת עוד חודש או שניים, וזה בסדר.</p>
+  </div>
+</section>
+
+<section class="tint" id="testimonials">
+  <div class="wrap">
+    <div class="eyebrow">// מי שכבר עברו את זה</div>
+    <div class="tst-head">
+      <div>
+        <h2>מה הם אומרים <span class="accent">אחרי התהליך.</span></h2>
+        <p class="lead muted">לקוחות שעברו את הליווי מספרים במילים שלהם איך זה היה לפני ומה השתנה.</p>
+      </div>
+      <div class="tst-nav" aria-hidden="true">
+        <button type="button" data-dir="prev" tabindex="-1">›</button>
+        <button type="button" data-dir="next" tabindex="-1">‹</button>
+      </div>
+    </div>
+    <div class="tst" id="tst">
+      <a class="vid" href="https://www.youtube.com/shorts/FwiwSrrbFm4" target="_blank" rel="noopener" data-id="FwiwSrrbFm4" aria-label="לצפות בהמלצה של ליעד (2:52 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/FwiwSrrbFm4/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:52</span></span><span class="nm">ליעד</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/f0gErJ4lLsY" target="_blank" rel="noopener" data-id="f0gErJ4lLsY" aria-label="לצפות בהמלצה של אושרת (2:43 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/f0gErJ4lLsY/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:43</span></span><span class="nm">אושרת</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/le5U0-2VewE" target="_blank" rel="noopener" data-id="le5U0-2VewE" aria-label="לצפות בהמלצה של ר׳ (2:11 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/le5U0-2VewE/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:11</span></span><span class="nm">ר׳</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/8uI0ljFwMqc" target="_blank" rel="noopener" data-id="8uI0ljFwMqc" aria-label="לצפות בהמלצה של זהבה (2:34 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/8uI0ljFwMqc/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:34</span></span><span class="nm">זהבה</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/RmsxYH6uxlw" target="_blank" rel="noopener" data-id="RmsxYH6uxlw" aria-label="לצפות בהמלצה של ספיר סולטן (1:50 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/RmsxYH6uxlw/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:50</span></span><span class="nm">ספיר סולטן</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/S-4Ngc6gVGs" target="_blank" rel="noopener" data-id="S-4Ngc6gVGs" aria-label="לצפות בהמלצה של עדן בינדר (2:54 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/S-4Ngc6gVGs/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:54</span></span><span class="nm">עדן בינדר</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/IeUfDlJkFwE" target="_blank" rel="noopener" data-id="IeUfDlJkFwE" aria-label="לצפות בהמלצה של נוי וצחי (2:25 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/IeUfDlJkFwE/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:25</span></span><span class="nm">נוי וצחי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/pMuU2DMy2aI" target="_blank" rel="noopener" data-id="pMuU2DMy2aI" aria-label="לצפות בהמלצה של ליעד (0:50 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/pMuU2DMy2aI/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">0:50</span></span><span class="nm">ליעד</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/HH1ddzPR4nM" target="_blank" rel="noopener" data-id="HH1ddzPR4nM" aria-label="לצפות בהמלצה של עמית (2:01 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/HH1ddzPR4nM/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:01</span></span><span class="nm">עמית</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/R-OwwqAO7s8" target="_blank" rel="noopener" data-id="R-OwwqAO7s8" aria-label="לצפות בהמלצה של מירי (0:57 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/R-OwwqAO7s8/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">0:57</span></span><span class="nm">מירי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/X7jQ2De2Tcs" target="_blank" rel="noopener" data-id="X7jQ2De2Tcs" aria-label="לצפות בהמלצה של שילת (0:38 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/X7jQ2De2Tcs/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">0:38</span></span><span class="nm">שילת</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/HyKui2AGlEA" target="_blank" rel="noopener" data-id="HyKui2AGlEA" aria-label="לצפות בהמלצה של יובל לסרי (1:22 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/HyKui2AGlEA/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:22</span></span><span class="nm">יובל לסרי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/Tcw2buJrQ40" target="_blank" rel="noopener" data-id="Tcw2buJrQ40" aria-label="לצפות בהמלצה של ספיר סלאמי (1:35 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/Tcw2buJrQ40/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:35</span></span><span class="nm">ספיר סלאמי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/KfcTAgCKRGs" target="_blank" rel="noopener" data-id="KfcTAgCKRGs" aria-label="לצפות בהמלצה של נורית דידי (2:22 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/KfcTAgCKRGs/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:22</span></span><span class="nm">נורית דידי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/QoBhBqy0GdY" target="_blank" rel="noopener" data-id="QoBhBqy0GdY" aria-label="לצפות בהמלצה של מירי צ'יגירינסקי (1:19 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/QoBhBqy0GdY/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:19</span></span><span class="nm">מירי צ'יגירינסקי</span></a>
+    </div>
+    <p class="tst-hint">15 סרטונים, כל אחד בין דקה לשלוש. מחליקים הצידה כדי לראות את כולם.</p>
+    <div class="wr-head">
+      <div>
+        <h3>ומה הם כותבים לי בדרך</h3>
+        <p class="lead muted">הודעות ששלחו לי לקוחות במהלך הליווי ואחריו. הסתרתי שמות ותמונות פרופיל.</p>
+      </div>
+      <div class="tst-nav" aria-hidden="true">
+        <button type="button" id="wr-prev" tabindex="-1">›</button>
+        <button type="button" id="wr-next" tabindex="-1">‹</button>
+      </div>
+    </div>
+    <div class="tst" id="wr">
+      <button type="button" class="wcard tall" data-i="0" aria-label="להגדיל: רשימת דברים שהשתנו אחרי תהליך: החזר מס, חיסכון חודשי, קופות, שיפור הפנסיה ותוכנית השקעה"><span class="th"><img src="img/proof/w01.jpg" alt="רשימת דברים שהשתנו אחרי תהליך: החזר מס, חיסכון חודשי, קופות, שיפור הפנסיה ותוכנית השקעה" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="1" aria-label="להגדיל: הודעה מלקוחה: לפני הליווי פחדתי להסתכל באפליקציה של הבנק, והיום אני עוקבת ומשקיעה כל חודש"><span class="th"><img src="img/proof/w02.jpg" alt="הודעה מלקוחה: לפני הליווי פחדתי להסתכל באפליקציה של הבנק, והיום אני עוקבת ומשקיעה כל חודש" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="2" aria-label="להגדיל: הודעות וואטסאפ מלקוח על ההלוואה, החיסכון והכסף שנכנס כל חודש לקופה"><span class="th"><img src="img/proof/w03.jpg" alt="הודעות וואטסאפ מלקוח על ההלוואה, החיסכון והכסף שנכנס כל חודש לקופה" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="3" aria-label="להגדיל: משוב ארוך מלקוחה, מבחינה רגשית, התנהגותית ובמספרים"><span class="th"><img src="img/proof/w04.jpg" alt="משוב ארוך מלקוחה, מבחינה רגשית, התנהגותית ובמספרים" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="4" aria-label="להגדיל: סיכום תהליך של לקוחה: מעבר ממינוס קבוע לפלוס, חיסכון ותוכנית לעתיד"><span class="th"><img src="img/proof/w05.jpg" alt="סיכום תהליך של לקוחה: מעבר ממינוס קבוע לפלוס, חיסכון ותוכנית לעתיד" loading="lazy" width="720" height="1280"></span></button>
+      <button type="button" class="wcard" data-i="5" aria-label="להגדיל: הודעה מלקוחה: אני כבר חוסכת ורוצה להגדיל"><span class="th"><img src="img/proof/w06.jpg" alt="הודעה מלקוחה: אני כבר חוסכת ורוצה להגדיל" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="6" aria-label="להגדיל: סיכום חצי שנה עם לקוחה: מה השתנה בתזרים, בחיסכון ובהשקעות"><span class="th"><img src="img/proof/w07.jpg" alt="סיכום חצי שנה עם לקוחה: מה השתנה בתזרים, בחיסכון ובהשקעות" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="7" aria-label="להגדיל: הודעה מלקוחה: לא ידעתי כמה כסף יש לי, והיום אני יכולה לקנות דירה מההון שבניתי"><span class="th"><img src="img/proof/w08.jpg" alt="הודעה מלקוחה: לא ידעתי כמה כסף יש לי, והיום אני יכולה לקנות דירה מההון שבניתי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="8" aria-label="להגדיל: סיפור לקוחה: כשהגיעה התזרים היה 500 ש״ח, והיום יש לה הון של כ-80,000 ש״ח"><span class="th"><img src="img/proof/w09.jpg" alt="סיפור לקוחה: כשהגיעה התזרים היה 500 ש״ח, והיום יש לה הון של כ-80,000 ש״ח" loading="lazy" width="760" height="1351"></span></button>
+      <button type="button" class="wcard" data-i="9" aria-label="להגדיל: הודעה מלקוחה: 4,600 ש״ח בחשבון ו-2,000 ש״ח נשארים בסוף החודש"><span class="th"><img src="img/proof/w10.jpg" alt="הודעה מלקוחה: 4,600 ש״ח בחשבון ו-2,000 ש״ח נשארים בסוף החודש" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="10" aria-label="להגדיל: רשימת דברים שהשתנו לזוג: תזרים יציב, חיסכון חודשי, קרן חירום ותוכנית השקעה"><span class="th"><img src="img/proof/w11.jpg" alt="רשימת דברים שהשתנו לזוג: תזרים יציב, חיסכון חודשי, קרן חירום ותוכנית השקעה" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="11" aria-label="להגדיל: הודעה מלקוחה: סגרתי את מסגרת האשראי ואני כבר לא בתזרים שלילי"><span class="th"><img src="img/proof/w12.jpg" alt="הודעה מלקוחה: סגרתי את מסגרת האשראי ואני כבר לא בתזרים שלילי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="12" aria-label="להגדיל: הודעות מלקוחה על ההקלה, הביטחון והחיסכון שנבנה"><span class="th"><img src="img/proof/w13.jpg" alt="הודעות מלקוחה על ההקלה, הביטחון והחיסכון שנבנה" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="13" aria-label="להגדיל: הודעה מלקוחה: נתת לי את הביטחון לעשות את זה בעצמי"><span class="th"><img src="img/proof/w14.jpg" alt="הודעה מלקוחה: נתת לי את הביטחון לעשות את זה בעצמי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="14" aria-label="להגדיל: מפגישה עם לקוחה: התחלנו בתזרים שלילי של 6,700 ש״ח, ואחרי חודשיים כבר בחיסכון של 1,185 ש״ח"><span class="th"><img src="img/proof/w15.jpg" alt="מפגישה עם לקוחה: התחלנו בתזרים שלילי של 6,700 ש״ח, ואחרי חודשיים כבר בחיסכון של 1,185 ש״ח" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="15" aria-label="להגדיל: הודעה מלקוחה: סוף החודש כבר לא מפחיד אותי"><span class="th"><img src="img/proof/w16.jpg" alt="הודעה מלקוחה: סוף החודש כבר לא מפחיד אותי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="16" aria-label="להגדיל: תשובה של לקוחה בשאלון באמצע התהליך: איך את מרגישה עכשיו"><span class="th"><img src="img/proof/w17.jpg" alt="תשובה של לקוחה בשאלון באמצע התהליך: איך את מרגישה עכשיו" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="17" aria-label="להגדיל: הודעה מלקוחה: בזכותך אני יודעת דברים שאמא שלי לא ידעה"><span class="th"><img src="img/proof/w18.jpg" alt="הודעה מלקוחה: בזכותך אני יודעת דברים שאמא שלי לא ידעה" loading="lazy" width="760" height="566"></span></button>
+      <button type="button" class="wcard tall" data-i="18" aria-label="להגדיל: שלושה משובים של לקוחות על השינוי שעברו"><span class="th"><img src="img/proof/w19.jpg" alt="שלושה משובים של לקוחות על השינוי שעברו" loading="lazy" width="760" height="1351"></span></button>
+      <button type="button" class="wcard" data-i="19" aria-label="להגדיל: הודעה מלקוחה: לבד לא הייתי עושה את זה"><span class="th"><img src="img/proof/w20.jpg" alt="הודעה מלקוחה: לבד לא הייתי עושה את זה" loading="lazy" width="760" height="950"></span></button>
+    </div>
+    <p class="tst-hint">20 הודעות. לוחצים על הודעה כדי לקרוא אותה בגדול.</p>
+  </div>
+</section>
+
+<div class="imodal" id="imodal" hidden role="dialog" aria-modal="true" aria-label="הודעה מלקוחה">
+  <img id="imimg" alt="">
+  <div class="ibar" dir="ltr">
+    <button type="button" id="imnext" aria-label="ההודעה הבאה">←</button>
+    <span id="impos" dir="rtl"></span>
+    <button type="button" id="imclose" aria-label="סגירה">×</button>
+    <button type="button" id="imprev" aria-label="ההודעה הקודמת">→</button>
+  </div>
+</div>
+<script>
+(function(){
+  var row = document.getElementById("wr"), cards = Array.prototype.slice.call(row.querySelectorAll(".wcard")),
+      m = document.getElementById("imodal"), img = document.getElementById("imimg"), pos = document.getElementById("impos"),
+      cur = 0, last = null;
+  function show(i){
+    cur = (i + cards.length) % cards.length;
+    var s = cards[cur].querySelector("img"); img.src = s.src; img.alt = s.alt;
+    pos.textContent = (cur + 1) + " מתוך " + cards.length;
+  }
+  function open(i, from){ last = from; show(i); m.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("imclose").focus(); }
+  function close(){ m.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); }
+  row.addEventListener("click", function(e){ var c = e.target.closest(".wcard"); if (c) open(+c.dataset.i, c); });
+  document.getElementById("imclose").addEventListener("click", close);
+  document.getElementById("imnext").addEventListener("click", function(){ show(cur + 1); });
+  document.getElementById("imprev").addEventListener("click", function(){ show(cur - 1); });
+  m.addEventListener("click", function(e){ if (e.target === m) close(); });
+  document.addEventListener("keydown", function(e){
+    if (m.hidden) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(cur + 1); else if (e.key === "ArrowRight") show(cur - 1);
+  });
+  var prev = document.getElementById("wr-prev"), next = document.getElementById("wr-next");
+  function step(){ return row.clientWidth * 0.8; }
+  prev.addEventListener("click", function(){ row.scrollBy({left: step(), behavior: "smooth"}); });
+  next.addEventListener("click", function(){ row.scrollBy({left: -step(), behavior: "smooth"}); });
+  function upd(){ var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth; prev.disabled = x < 4; next.disabled = x > max - 4; }
+  row.addEventListener("scroll", upd, {passive: true}); window.addEventListener("resize", upd); upd();
+})();
+</script>
+
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון המלצה">
+  <button type="button" class="vclose" aria-label="סגירה">×</button>
+  <div class="vbox"></div>
+</div>
+<script>
+(function(){
+  var row = document.getElementById("tst"), modal = document.getElementById("vmodal"),
+      box = modal.querySelector(".vbox"), closeBtn = modal.querySelector(".vclose"), last = null;
+  function open(id, from){
+    last = from;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+      '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="סרטון המלצה"></iframe>';
+    modal.hidden = false; document.body.style.overflow = "hidden"; closeBtn.focus();
+  }
+  function close(){
+    box.innerHTML = ""; modal.hidden = true; document.body.style.overflow = "";
+    if (last) last.focus();
+  }
+  row.addEventListener("click", function(e){
+    var a = e.target.closest(".vid"); if (!a) return;
+    e.preventDefault(); open(a.dataset.id, a);
+  });
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", function(e){ if (e.target === modal) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) close(); });
+  var prev = document.querySelector('.tst-nav [data-dir="prev"]'), next = document.querySelector('.tst-nav [data-dir="next"]');
+  function step(){ return row.clientWidth * 0.8; }
+  prev.addEventListener("click", function(){ row.scrollBy({left: step(), behavior: "smooth"}); });
+  next.addEventListener("click", function(){ row.scrollBy({left: -step(), behavior: "smooth"}); });
+  function upd(){
+    var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth;
+    prev.disabled = x < 4; next.disabled = x > max - 4;
+  }
+  row.addEventListener("scroll", upd, {passive: true}); window.addEventListener("resize", upd); upd();
+})();
+</script>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// מה מקבלים</div>
+    <h2>מה נכנס לתהליך</h2>
+    <p class="lead muted">ידע, תוכנית, ומישהי לידכם כשמגיע הרגע להחליט.</p>
+    <div class="cards">
+      <div class="card"><span class="ico">🗓️</span><h3>3 פגישות אישיות</h3><p>אחד על אחד, אונליין, בערך פעם בחודש. כל פגישה מתמקדת בנושא אחר.</p></div>
+      <div class="card"><span class="ico">🎓</span><h3>שיעורים דיגיטליים מותאמים</h3><p>שיעורים בשוק ההון ובנדל"ן שאני בוחרת לפי מה שהחלטנו שנכון לכם. מגיעים לכל פגישה עם הבסיס, והפגישה הולכת על ההחלטות.</p></div>
+      <div class="card"><span class="ico">🧭</span><h3>אסטרטגיה להגדלת ההון</h3><p>תוכנית כתובה: כמה כסף עובד, איפה, ולאיזה יעד. להגדיל את ההון לקראת דירה, להגדיל הכנסה, או שילוב של שניהם.</p></div>
+      <div class="card"><span class="ico">🤝</span><h3>חיבור לאנשי מקצוע</h3><p>כשמגיעים להשקעה ספציפית, מחברת אתכם לאנשים שאני עובדת איתם. אתם יודעים מה לשאול אותם, ומחליטים לבד.</p></div>
+      <div class="card"><span class="ico">💬</span><h3>ליווי בין הפגישות</h3><p>שאלה שצצה באמצע? אני בוואטסאפ, עד שההחלטה נסגרת.</p></div>
+      <div class="card"><span class="ico">📝</span><h3>סיכום כתוב אחרי כל פגישה</h3><p>מה עשינו, מה הוחלט ומה המשימות עד הפעם הבאה. הכל אצלכם, ואי אפשר לשכוח.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="price">
+  <div class="wrap">
+    <div class="eyebrow">// ההשקעה</div>
+    <h2>כמה זה עולה</h2>
+    <p class="lead muted">מחיר אחד, כולל הכל. בלי תוספות בדרך.</p>
+
+    <div class="prices one-card">
+      <div class="price feat">
+        <div class="who">ליווי השקעות</div>
+        <div class="big">4,000 <small>₪</small></div>
+        <div class="sub">בתשלום אחד או בפריסה לתשלומים</div>
+        <ul>
+          <li>3 פגישות אישיות, עד שלושה חודשים</li>
+          <li>שיעורים דיגיטליים בשוק ההון ובנדל"ן</li>
+          <li>אסטרטגיה כתובה וחיבור לאנשי מקצוע</li>
+          <li>ליווי בוואטסאפ עד שההחלטה נסגרת</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note">התשלום בכרטיס אשראי או בהוראת קבע בנקאית. תגידו לי איך נוח לכם לפרוס, ונסגור את זה.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// שאלות שחוזרות</div>
+    <h2>מה שכולם שואלים</h2>
+    <div style="margin-top:26px">
+      <details><summary>כמה זמן זה לוקח בפועל?</summary><p>עד שלושה חודשים, פגישה בערך פעם בחודש. מי שמתקדמים מהר מסיימים מהר יותר. המטרה היא שבסוף התהליך כבר תהיה השקעה ראשונה בפועל, ואם היא לוקחת עוד קצת זמן, אני ממשיכה איתכם עד שהיא נסגרת.</p></details>
+      <details><summary>אין לי שום רקע בהשקעות. זה מתאים?</summary><p>בשביל זה הוא נבנה. מתחילים מהבסיס, והשיעורים הדיגיטליים מכינים אתכם לפני כל פגישה, כך שאף אחד לא מגיע לפגישה בלי להבין על מה מדברים.</p></details>
+      <details><summary>יש לי כסף בתיק שהבנק מנהל. צריך להוציא אותו?</summary><p>לא בהכרח. בודקים כמה הוא מרוויח, כמה הוא עולה לכם ולאיזו מטרה הכסף שם, ורק אז מחליטים אם להשאיר, לשנות או להעביר.</p></details>
+      <details><summary>ומה עם כסף שאצטרך בקרוב, למשל לדירה?</summary><p>בכסף שצריך לשלם בקרוב לא נוגעים. עובדים רק עם מה שיכול לחכות, ובסכום שאתם מחליטים להשקיע.</p></details>
+      <details><summary>איך אדע שלא מוכרים לי משהו שלא מתאים לי?</summary><p>זו בדיוק המטרה: שתדעו לבדוק לבד. מה לשאול יזם, איך לקרוא הצעה, איפה הסיכון. ההחלטה בסוף שלכם, ואני שם כדי לעבור עליה איתכם.</p></details>
+      <details><summary>אפשר לעשות איתך גם את המשכנתא?</summary><p>כן, אני גם יועצת משכנתאות. זה שירות נפרד, ומדברים עליו כשמגיעים לשלב הזה.</p></details>
+      <details><summary>הכל אונליין?</summary><p>כן, כל הפגישות אונליין, מכל מקום שנוח לכם.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center">// הצעד הבא</div>
+    <h2>יש שאלה? <span class="accent">כתבו לי.</span></h2>
+    <p class="lead muted">על התהליך, על הקצב או על התשלום. אני כאן, ואני רוצה שתיכנסו לזה בראש שקט.</p>
+    <a class="btn" href="https://wa.me/972544563628">לדבר איתי בוואטסאפ</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>RichLife</b>
+    טלי בנימינוב · ליווי פיננסי אישי
+  </div>
+</footer>
+
+</body>
+</html>
